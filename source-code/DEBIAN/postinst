@@ -1,0 +1,34 @@
+#!/bin/bash
+set -e
+
+echo "Configuring CasaOS s6 services..."
+
+# Create necessary directories
+mkdir -p /var/run/casaos
+mkdir -p /var/log/casaos
+mkdir -p /var/lib/casaos
+
+echo "CasaOS s6 services installed"
+echo ""
+echo "To enable services, you need to:"
+echo "1. Compile the s6-rc service database:"
+echo "   s6-rc-compile /etc/s6-rc/compiled /etc/s6/sv"
+echo ""
+echo "2. Link services to scandir (usually /run/service):"
+echo "   s6-rc-init /run/service /etc/s6-rc/compiled"
+echo ""
+echo "3. Start services:"
+echo "   s6-rc -u change casaos-casaos"
+echo ""
+echo "Or manually link each service directory to your s6 scandir."
+echo ""
+echo "CasaOS installation complete!"
+echo "Access the web interface at: http://localhost:80"
+echo ""
+echo "Manage services with:"
+echo "  s6-rc -a list              - List all services"
+echo "  s6-rc -u change <service>  - Start a service"
+echo "  s6-rc -d change <service>  - Stop a service"
+echo "  s6-svstat /run/service/*   - Check service status"
+
+exit 0

@@ -1,0 +1,13 @@
+Package: casaos-s6-arm7
+Version: 0.4.15
+Section: utils
+Priority: optional
+Architecture: armhf
+Maintainer: CasaOS Team <support@casaos.io>
+Description: CasaOS - A simple, easy-to-use home cloud system (s6 version)
+ CasaOS is a community-based open source software focused on delivering simple
+ home cloud experience around the Docker ecosystem. This package contains the
+ CasaOS server and all microservices, ported to use s6 init system.
+ .
+ This version is designed for Artix-s6 and other s6-based systems.
+Depends: docker.io | docker-ce, s6, s6-rc
